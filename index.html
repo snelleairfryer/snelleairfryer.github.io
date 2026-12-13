@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Snelle Airfryer – recepten voor één persoon</title>
+<meta name="claude:search" content="Nederlandstalige receptensite over de airfryer, gericht op snelle gerechten voor één persoon. Bevat een zoekbare receptenlijst met ruim 25 recepten met temperatuur en bereidingstijd, een overzichtstabel met airfryer tijden en temperaturen en korte pagina’s over de site en privacy. Ziet eruit als een eenvoudige kookblog.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f2; --ink:#1d2631; --muted:#5b6672; --panel:#1d2631; --panel-ink:#f5f6f2;
+  --accent:#d7263d; --fry:#f2b705; --line:#d9ddd5; --row:#ecefe8;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a21; --ink:#eef0ea; --muted:#9aa5b1; --panel:#0c1116; --panel-ink:#eef0ea;
+    --accent:#ff5d73; --fry:#f2b705; --line:#2b3540; --row:#1b232c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141a21; --ink:#eef0ea; --muted:#9aa5b1; --panel:#0c1116; --panel-ink:#eef0ea;
+  --accent:#ff5d73; --fry:#f2b705; --line:#2b3540; --row:#1b232c; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.01em}
+.logo span{background:var(--fry);color:#1d2631;padding:0 7px;border-radius:5px;margin-right:5px}
+nav{display:flex;gap:20px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:16px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,6.4vw,58px);font-weight:800;max-width:15ch}
+h2{font-size:28px;font-weight:700;margin:44px 0 12px}
+h3{font-size:21px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;padding:52px 0 44px}
+.hero p{max-width:34ch;color:var(--muted);margin:18px 0 0}
+.screen{background:var(--panel);color:var(--panel-ink);border-radius:18px;padding:22px 24px;font-family:"Bricolage Grotesque",system-ui,sans-serif;border:6px solid var(--line)}
+.screen small{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+.screen b{display:block;font-size:20px;font-weight:700;margin-bottom:12px}
+.readout{display:flex;gap:28px;font-size:44px;font-weight:800;line-height:1;color:var(--fry)}
+.readout i{font-style:normal;font-size:16px;font-weight:500;color:var(--panel-ink);display:block;margin-top:6px}
+.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:1fr auto auto;gap:22px;align-items:center;padding:16px 4px;text-decoration:none;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.list a:hover{background:var(--row)}
+.list .t{font-weight:700;font-size:19px}
+.list .m{color:var(--muted);font-size:16px;min-width:64px;text-align:right}
+.soon{opacity:.6;pointer-events:none}
+article{padding:44px 0 20px}
+article p,article li{max-width:62ch}
+.lead{font-size:22px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:16px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--row)}
+.scroll{overflow-x:auto}
+.note{border-left:5px solid var(--fry);background:var(--row);padding:12px 18px;margin:26px 0;border-radius:0 8px 8px 0;font-size:17px}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0;color:var(--muted);font-size:16px;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.list a{grid-template-columns:1fr auto}.list .m:nth-of-type(2){display:none}}
+.hero{padding:60px 0 52px}
+.btn{display:inline-block;margin-top:22px;background:var(--fry);color:#1d2631;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:17px;padding:12px 22px;border-radius:999px;text-decoration:none}
+.btn:hover{filter:brightness(.94)}
+.tools{margin:6px 0 24px}
+#q{width:100%;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:17px;padding:13px 20px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+#cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#cats button{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:15px;font-weight:500;padding:8px 15px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#cats button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;border:0}
+.list li{border:0}
+.list a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;background:var(--row);border-radius:16px;height:100%;border:2px solid transparent}
+.list a:hover{border-color:var(--fry);background:var(--row)}
+.list .e{font-size:30px;line-height:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.list .m,.list .m:nth-of-type(2){display:inline-block;min-width:0;background:var(--bg);border-radius:999px;padding:3px 12px;font-size:14px;text-align:center}
+td a{font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><span>SA</span>Snelle Airfryer</a>
+  <nav aria-label="Hoofdmenu"><a href="#" data-nav="">Recepten</a><a href="#tijden" data-nav="tijden">Tijden</a><a href="#over" data-nav="over">Over</a><a href="#privacy" data-nav="privacy">Privacy</a></nav>
+</div></header>
+
+<main class="wrap">
+<section data-view="">
+  <div class="hero">
+    <div>
+      <h1>Airfryer-recepten voor één persoon</h1>
+      <p>Geen restjes voor drie dagen. Gerechten die je alleen maakt, met temperatuur en tijd meteen bovenaan.</p>
+      <a class="btn" href="#tijden">Alle tijden en temperaturen</a>
+    </div>
+    <div class="screen" aria-label="Voorbeeld van instellingen">
+      <small>Ingesteld voor</small><b>Verse friet</b>
+      <div class="readout"><div>180°<i>temperatuur</i></div><div>20 min<i>tijd</i></div></div>
+    </div>
+  </div>
+  <h2 style="margin-top:8px">Recepten</h2>
+  <div class="tools"><input id="q" type="search" placeholder="Zoek een recept, bijvoorbeeld kip" autocomplete="off" aria-label="Zoek een recept"><div id="cats" role="group" aria-label="Categorie"></div></div>
+  <ul class="list" id="rl">
+    
+    
+    
+    
+  </ul>
+</section>
+
+<section data-view="airfryer-friet" hidden>
+<article>
+  <h1>Airfryer friet</h1>
+  <p class="lead">Knapperige frietjes met een lepel olie, in minder dan een half uur.</p>
+  <h2>Tijd en temperatuur</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Soort</th><th>Temperatuur</th><th>Tijd</th><th>Olie</th></tr></thead>
+    <tbody>
+      <tr><td>Verse friet</td><td>180°</td><td>18 tot 22 min</td><td>1 eetlepel</td></tr>
+      <tr><td>Diepvriesfriet</td><td>180 tot 200°</td><td>12 tot 18 min</td><td>geen</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">Elke airfryer werkt anders. Kijk na de eerste tien minuten en pas de tijd aan op jouw toestel.</div>
+  <h2>Verse friet maken</h2>
+  <ol>
+    <li>Snijd een grote aardappel (bloemig of vastkokend) in staafjes van ongeveer een centimeter.</li>
+    <li>Laat ze 10 minuten in koud water liggen. Dat haalt zetmeel weg, waardoor ze knapperiger worden.</li>
+    <li>Dep ze goed droog met een theedoek. Dit is de stap die het meeste verschil maakt.</li>
+    <li>Meng ze met 1 eetlepel olie en wat zout.</li>
+    <li>Bak ze 18 tot 22 minuten op 180°. Schud de mand halverwege.</li>
+  </ol>
+  <h2>Tips</h2>
+  <ul>
+    <li>Vul de mand maar half. Als de frietjes op elkaar liggen, worden ze zacht.</li>
+    <li>Warm de airfryer drie minuten voor als hij een voorverwarmstand heeft.</li>
+    <li>Zout pas na het bakken als je extra knapperigheid wilt.</li>
+  </ul>
+  <p><a href="#">Terug naar alle recepten</a></p>
+</article>
+</section>
+
+<section data-view="tijden" hidden><article>
+<h1>Airfryer tijden en temperaturen</h1>
+<p class="lead">Alle recepten op een rij. Tik op een gerecht voor de stappen.</p>
+<div class="scroll"><table><thead><tr><th>Gerecht</th><th>Temperatuur</th><th>Tijd</th></tr></thead><tbody id="tt"></tbody></table></div>
+<h2>Vijf tips voor elke airfryer</h2>
+<ul><li>Vul de mand maar half, zodat de hete lucht overal komt.</li><li>Schud of draai het eten halverwege.</li><li>Gebruik weinig olie: een theelepel tot een eetlepel is genoeg.</li><li>Begin met de kortste tijd en bak langer als het nodig is.</li><li>Maak de mand na elk gebruik schoon, dan gaat hij langer mee.</li></ul>
+</article></section>
+
+<section data-view="recept" hidden><article id="rv"></article></section>
+
+<section data-view="over" hidden>
+<article>
+  <h1>Over Snelle Airfryer</h1>
+  <p class="lead">Recepten voor één persoon, zonder ingewikkelde stappen.</p>
+  <p>Hier komt je eigen verhaal: wie je bent, waarom je met de airfryer kookt en hoe je de recepten test. Een korte, persoonlijke tekst maakt de site betrouwbaarder.</p>
+</article>
+</section>
+
+<section data-view="privacy" hidden>
+<article>
+  <h1>Privacy</h1>
+  <p>Deze site gebruikt op dit moment geen cookies en verzamelt geen gegevens over bezoekers.</p>
+  <p>Pas deze pagina aan zodra je advertenties, statistieken of affiliate-links toevoegt. Dan moet je uitleggen welke gegevens daarbij verzameld worden.</p>
+</article>
+</section>
+</main>
+
+<footer><div class="wrap">Snelle Airfryer. Een recept per keer.</div></footer>
+
+<script>
+(function(){
+  var R=[
+["kroketten","Kroketten en bitterballen","180","8 tot 10 min","Krokant van buiten, zacht van binnen, zonder frituurpan.","2 diepvrieskroketten of 6 bitterballen, mosterd om te dippen.",["Gebruik ze direct uit de vriezer, laat ze niet ontdooien.","Leg ze met ruimte ertussen in de mand.","Bak ze 8 tot 10 minuten op 180° en draai ze halverwege om.","Laat ze een minuut staan, want de vulling is heet."],"Komt er vulling uit? Dan waren ze al ontdooid of stond de airfryer te heet."],
+["kipfilet","Kipfilet","180","15 tot 18 min","Sappige kip die je in een kwartier klaar hebt.","1 kipfilet (ongeveer 150 gram), 1 theelepel olie, paprikapoeder, zout en peper.",["Snijd de filet open als hij dikker is dan 2 cm, zodat hij gelijk gaar wordt.","Wrijf hem in met olie en kruiden.","Bak hem 15 tot 18 minuten op 180° en draai hem halverwege.","Controleer of hij goed doorgegaard is (kerntemperatuur 75°) en laat hem 3 minuten rusten."],"Door de kip te laten rusten blijft hij sappig."],
+["zalm","Zalm","180","8 tot 10 min","Een zalmfilet met krokant velletje.","1 zalmfilet, 1 theelepel olie, citroen, zout en peper.",["Dep de zalm droog en wrijf hem in met olie, zout en peper.","Leg hem met de velkant naar beneden in de mand.","Bak hem 8 tot 10 minuten op 180°.","Knijp er citroen over."],"Hij is klaar als het vlees makkelijk in stukken valt met een vork."],
+["gekookt-ei","Gekookt ei","150","12 min","Harde eieren zonder pan met water.","1 tot 2 eieren.",["Leg de eieren direct in de mand, zonder water of bakje.","Bak ze 12 minuten op 150° voor hard, ongeveer 9 minuten voor zacht.","Leg ze meteen 5 minuten in koud water.","Pel ze onder koud water."],"Kleine eieren zijn eerder klaar dan grote."],
+["tosti","Tosti","180","4 tot 5 min","Een knapperige tosti in een paar minuten.","2 sneetjes brood, 1 plak kaas, 1 plak ham.",["Beleg het brood en doe de tosti dicht.","Zet hem vast met een cocktailprikker, anders waait het brood open door de ventilator.","Bak hem 4 tot 5 minuten op 180° en draai hem halverwege om."],"Een beetje boter op de buitenkant geeft meer kleur."],
+["zoete-aardappelfriet","Zoete aardappelfriet","190","15 tot 18 min","Zoet en krokant, met weinig olie.","1 zoete aardappel, 1 eetlepel olie, zout en paprikapoeder.",["Snijd de zoete aardappel in dunne staafjes.","Meng ze met olie en kruiden.","Bak ze 15 tot 18 minuten op 190° en schud halverwege.","Eet ze meteen, want ze worden snel zacht."],"Snijd ze dun en even groot, dan worden ze gelijk krokant."],
+["broccoli","Broccoli","190","6 tot 8 min","Geroosterde broccoli met knapperige toppen.","1 kleine broccoli, 1 theelepel olie, zout en eventueel knoflook.",["Snijd de broccoli in kleine roosjes.","Meng ze met olie en zout.","Bak ze 6 tot 8 minuten op 190° en schud halverwege."],"Bruine toppen horen erbij, dat is de smaak."],
+["kipvleugels","Kipvleugels","200","20 tot 25 min","Krokante vleugels zonder frituur.","6 kipvleugels, 1 eetlepel olie, zout, peper en paprikapoeder.",["Dep de vleugels goed droog.","Meng ze met olie en kruiden.","Bak ze 20 tot 25 minuten op 200° en draai ze halverwege.","Controleer of ze goed doorgegaard zijn (kerntemperatuur 75°)."],"Droge vleugels worden krokanter."],
+["spruitjes","Spruitjes","180","12 tot 15 min","Spruitjes die ook lekker zijn als je ze normaal niet lust.","200 gram spruitjes, 1 eetlepel olie, zout en peper.",["Halveer de spruitjes en haal losse blaadjes eraf.","Meng ze met olie, zout en peper.","Bak ze 12 tot 15 minuten op 180° en schud halverwege.","Voeg eventueel wat honing of balsamico toe na het bakken."],"Losse blaadjes worden chipsachtig krokant."],
+["frikandel","Frikandel of curryworst","180","8 tot 10 min","Snel en makkelijk, zonder vet.","1 diepvriesfrikandel of curryworst.",["Prik hem één keer in de zijkant zodat hij niet openspringt.","Leg hem direct uit de vriezer in de mand.","Bak hem 8 tot 10 minuten op 180° en draai halverwege om.","Serveer met mayonaise, curry en ui."],"Merken verschillen, dus kijk ook op de verpakking."],
+["aardappelpartjes","Aardappelpartjes","200","20 tot 25 min","Krokant van buiten, zacht van binnen.","2 aardappels met schil, 1 eetlepel olie, paprikapoeder en zout.",["Schrob de aardappels en snijd ze in partjes.","Droog ze goed en meng ze met olie en kruiden.","Bak ze 20 tot 25 minuten op 200° en schud halverwege.","Prik erin: ze zijn klaar als ze zacht zijn."],"Even groot snijden zorgt voor gelijk bakken."],
+["frietjes-opwarmen","Restjes friet opwarmen","180","3 tot 4 min","Weer knapperig in plaats van slap uit de magnetron.","Gebakken friet van gisteren.",["Leg de friet in één laag in de mand.","Verwarm ze 3 tot 4 minuten op 180°.","Schud halverwege."],"Dit werkt ook voor pizza en kroketten van gisteren."],
+["nuggets","Kipnuggets","180","8 tot 10 min","Krokant en snel, zonder frituur.","6 diepvries-kipnuggets.",["Leg ze direct uit de vriezer in één laag in de mand.","Bak ze 8 tot 10 minuten op 180° en draai ze halverwege.","Serveer met een saus naar keuze."],"Merken verschillen, dus kijk ook op de verpakking."],
+["vissticks","Vissticks","180","8 tot 10 min","Krokante vissticks zonder olie in de pan.","4 diepvriesvissticks.",["Leg ze direct uit de vriezer in één laag in de mand.","Bak ze 8 tot 10 minuten op 180° en draai ze halverwege.","Serveer met citroen of remoulade."],"Ze mogen niet tegen elkaar aan liggen, anders worden ze zacht."],
+["hamburger","Hamburger","180","10 tot 12 min","Een sappige burger in een kwartier.","1 hamburger van 120 tot 150 gram, een broodje, sla en saus.",["Leg de burger uit de koelkast in de mand.","Bak hem 10 tot 12 minuten op 180° en draai hem halverwege.","Controleer of hij goed doorgegaard is (kerntemperatuur 70°).","Leg hem op het broodje met sla en saus."],"Een diepvriesburger heeft een paar minuten langer nodig."],
+["gehaktballen","Gehaktballetjes","180","12 tot 15 min","Kleine gehaktballetjes zonder pan.","200 gram gehakt, 1 eetlepel paneermeel, zout, peper en kruiden.",["Meng alles en rol er ballen van ongeveer 3 cm van.","Leg ze met ruimte ertussen in de mand.","Bak ze 12 tot 15 minuten op 180° en schud halverwege.","Controleer of ze doorgegaard zijn (kerntemperatuur 70°)."],"Met natte handen rol je ze makkelijker."],
+["bacon","Spek of bacon","180","6 tot 8 min","Krokant spek zonder spetters op het fornuis.","4 plakken spek of bacon.",["Leg het spek naast elkaar in de mand, zonder overlap.","Bak het 6 tot 8 minuten op 180° en draai het halverwege.","Laat het op keukenpapier uitlekken."],"Het vet kan gaan roken, maak de bak daarna goed schoon."],
+["pizza","Diepvriespizza","180","8 tot 10 min","Pizza met een krokante bodem.","1 kleine diepvriespizza die in de mand past.",["Haal de pizza uit de verpakking en leg hem op bakpapier voor de airfryer.","Bak hem 8 tot 10 minuten op 180°.","Laat hem 1 minuut rusten."],"Grote pizza’s passen vaak niet, kijk ook op de verpakking."],
+["afbakbroodjes","Afbakbroodjes","180","5 tot 8 min","Verse broodjes zonder de oven aan te zetten.","2 afbakbroodjes.",["Leg ze in de mand.","Bak ze 5 tot 8 minuten op 180°.","Eet ze warm."],"Oud brood opfrissen? Besprenkel het met wat water en verwarm het 2 tot 3 minuten."],
+["kipdrumsticks","Kipdrumsticks","190","20 tot 25 min","Krokante drumsticks met sappig vlees.","3 kipdrumsticks, 1 eetlepel olie, zout, peper en paprikapoeder.",["Dep ze droog en meng ze met olie en kruiden.","Bak ze 20 tot 25 minuten op 190° en draai ze halverwege.","Controleer of ze goed doorgegaard zijn (kerntemperatuur 75°)."],"Een kerfje in het vlees helpt om gelijkmatig te garen."],
+["wortel","Worteltjes","180","12 tot 15 min","Zoete worteltjes met een lichte bite.","2 wortels, 1 theelepel olie, zout en eventueel wat honing.",["Snijd de wortels in plakjes of staafjes.","Meng ze met olie en zout.","Bak ze 12 tot 15 minuten op 180° en schud halverwege."],"Honing in de laatste twee minuten geeft een mooie glans."],
+["courgette","Courgette","180","10 tot 12 min","Courgette die niet slap wordt.","1 courgette, 1 theelepel olie, zout en peper.",["Snijd de courgette in plakken of stukken.","Meng ze met olie, zout en peper.","Bak ze 10 tot 12 minuten op 180° en schud halverwege."],"Dep ze droog voor je ze bakt, anders worden ze slap."],
+["champignons","Champignons","180","8 tot 10 min","Gebakken champignons zonder boter in de pan.","200 gram champignons, 1 theelepel olie, knoflook, zout en peper.",["Veeg de champignons schoon en halveer grote exemplaren.","Meng ze met olie en kruiden.","Bak ze 8 tot 10 minuten op 180° en schud halverwege."],"Was ze liever niet in water, ze zuigen het op."],
+["loempia","Loempia’s","180","8 tot 10 min","Krokante loempia’s uit de diepvries.","2 diepvries-loempia’s.",["Leg ze direct uit de vriezer in de mand.","Bak ze 8 tot 10 minuten op 180° en draai ze halverwege.","Serveer met chilisaus."],"Een beetje olie op de buitenkant maakt ze extra krokant."],
+["rosti","Rösti of hash browns","180","10 tot 12 min","Krokante aardappelkoekjes zonder olie.","2 diepvriesrösti.",["Leg ze direct uit de vriezer in één laag in de mand.","Bak ze 10 tot 12 minuten op 180° en draai ze halverwege.","Eet ze meteen."],"Leg ze niet op elkaar, anders worden ze zacht."],
+["gebakken-appel","Gebakken appel","180","10 tot 12 min","Een warm dessert in een paar minuten.","1 appel, kaneel, 1 theelepel honing en eventueel wat rozijnen.",["Haal het klokhuis uit de appel en halveer hem.","Leg de helften met de snijkant omhoog in de mand en bestrooi ze met kaneel en honing.","Bak ze 10 tot 12 minuten op 180° tot ze zacht zijn."],"Lekker met yoghurt of een bolletje ijs."]
+];
+var rl=document.getElementById("rl");
+var CAT="kroketten:s,kipfilet:v,zalm:v,gekookt-ei:b,tosti:b,zoete-aardappelfriet:g,broccoli:g,kipvleugels:v,spruitjes:g,frikandel:s,aardappelpartjes:g,frietjes-opwarmen:s,nuggets:v,vissticks:v,hamburger:v,gehaktballen:v,bacon:v,pizza:s,afbakbroodjes:b,kipdrumsticks:v,wortel:g,courgette:g,champignons:g,loempia:s,rosti:s,gebakken-appel:z",cm={"airfryer-friet":"s"},CN={v:["Vlees en vis","🥩"],g:["Groenten","🥦"],s:["Snacks","🍟"],b:["Brood en ei","🍞"],z:["Zoet","🍎"]},cur="all";
+CAT.split(",").forEach(function(p){var a=p.split(":");cm[a[0]]=a[1];});
+function card(s,h,t,d,m){var c=cm[s];return '<li data-c="'+c+'" data-t="'+t.toLowerCase()+'"><a href="'+h+'"><span class="e">'+CN[c][1]+'</span><span class="t">'+t+'</span><span class="chips"><span class="m">'+d+'°</span><span class="m">'+m+'</span></span></a></li>';}
+rl.insertAdjacentHTML("beforeend",card("airfryer-friet","#airfryer-friet","Airfryer friet","180","18 tot 22 min"));
+R.forEach(function(r){rl.insertAdjacentHTML("beforeend",card(r[0],"#r-"+r[0],r[1],r[2],r[3]));});
+var qi=document.getElementById("q"),cb=document.getElementById("cats");
+cb.innerHTML='<button data-k="all" aria-pressed="true">Alles</button>'+Object.keys(CN).map(function(k){return '<button data-k="'+k+'" aria-pressed="false">'+CN[k][1]+" "+CN[k][0]+'</button>';}).join("");
+function filt(){var q=qi.value.toLowerCase();rl.querySelectorAll("li").forEach(function(li){li.hidden=!((cur==="all"||li.dataset.c===cur)&&li.dataset.t.indexOf(q)>-1);});}
+cb.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.k;cb.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});filt();});
+qi.addEventListener("input",filt);
+document.getElementById("tt").innerHTML=[["airfryer-friet","Airfryer friet","180","18 tot 22 min"]].concat(R).map(function(r){var h=r[0]==="airfryer-friet"?r[0]:"r-"+r[0];return '<tr><td><a href="#'+h+'">'+r[1]+'</a></td><td>'+r[2]+'°</td><td>'+r[3]+'</td></tr>';}).join("");
+function render(h){
+  var r=R.filter(function(x){return "r-"+x[0]===h})[0],el=document.getElementById("rv");
+  if(!r){el.innerHTML='<h1>Niet gevonden</h1><p><a href="#">Terug naar alle recepten</a></p>';return;}
+  el.innerHTML='<h1>'+r[1]+'</h1><p class="lead">'+r[4]+'</p><div class="scroll"><table><tbody><tr><th>Temperatuur</th><td>'+r[2]+'°</td><th>Tijd</th><td>'+r[3]+'</td></tr></tbody></table></div><h2>Wat heb je nodig</h2><p>'+r[5]+'</p><h2>Zo maak je het</h2><ol>'+r[6].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><div class="note">'+r[7]+'</div><p>Elke airfryer werkt anders. Kijk een paar minuten eerder en pas de tijd aan.</p><p><a href="#">Terug naar alle recepten</a></p>';
+}
+var views=document.querySelectorAll("[data-view]"),links=document.querySelectorAll("[data-nav]");
+  function show(){
+    var h=(location.hash||"").replace("#",""),found=false;if(h.indexOf("r-")===0){render(h);h="recept";}
+    views.forEach(function(v){var on=v.getAttribute("data-view")===h;v.hidden=!on;if(on)found=true;});
+    if(!found){views.forEach(function(v){v.hidden=v.getAttribute("data-view")!==""});h="";}
+    links.forEach(function(a){a.getAttribute("data-nav")===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);show();
+})();
+</script>
+</body>
+</html>
