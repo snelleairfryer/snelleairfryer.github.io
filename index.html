@@ -1,22 +1,24 @@
-```html
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Airfryer recepten voor één persoon: tijden en temperaturen | Snelle Airfryer</title>
-
-<meta name="description" content="Snelle airfryer-recepten voor één persoon, met temperatuur en tijd bovenaan. Friet, kip, vis, groenten en meer: 27 recepten.">
+<title>Snelle Airfryer | De lekkerste airfryer recepten</title>
+<meta name="description" content="Ontdek 27 airfryer recepten voor één persoon. Met duidelijke temperaturen, bereidingstijden en eenvoudige instructies.">
 
 <link rel="canonical" href="https://snelleairfryer.github.io/">
 
-<meta property="og:title" content="Airfryer recepten voor één persoon: tijden en temperaturen | Snelle Airfryer">
-<meta property="og:description" content="Snelle airfryer-recepten voor één persoon, met temperatuur en tijd bovenaan. Friet, kip, vis, groenten en meer: 27 recepten.">
+<meta property="og:title" content="Snelle Airfryer - Recepten voor iedereen">
+<meta property="og:description" content="Ontdek eenvoudige airfryer recepten met de juiste tijden en temperaturen.">
 <meta property="og:type" content="website">
 
+<meta name="theme-color" content="#fffaf3">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 
@@ -27,159 +29,544 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="595e6883-899c-4c3f-8ecc-bb504f3fc4e1"></script>
 
 </head>
+
 <body>
 
-<header>
-<div class="wrap">
-<a class="logo" href="index.html"><span>SA</span>Snelle Airfryer</a>
-<nav aria-label="Hoofdmenu">
-<a href="index.html" aria-current="page">Recepten</a>
-<a href="tijden.html">Tijden</a>
-<a href="over.html">Over</a>
-</nav>
-</div>
+<header class="header">
+  <div class="wrap header-inner">
+
+    <a class="logo" href="index.html">
+      <span class="logo-icon">SA</span>
+      <span>Snelle<span class="logo-orange">Airfryer</span></span>
+    </a>
+
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#recepten">Recepten</a>
+      <a href="tijden.html">Baktijden</a>
+      <a href="over.html">Over ons</a>
+    </nav>
+
+    <a class="header-button" href="#recepten">Ontdek recepten →</a>
+
+  </div>
 </header>
 
-<!-- Google AdSense advertentie -->
-<div class="wrap">
-<ins class="adsbygoogle"
-style="display:block"
-data-ad-client="ca-pub-1694645276932266"
-data-ad-slot="4564001198"
-data-ad-format="auto"
-data-full-width-responsive="true"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="wrap hero-grid">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">🍟 SIMPEL · SNEL · LEKKER</span>
+
+      <h1>Elke dag iets lekkers uit je <span>airfryer.</span></h1>
+
+      <p>
+        Geen ingewikkelde recepten of lange boodschappenlijsten.
+        Ontdek eenvoudige gerechten met de juiste temperatuur
+        en bereidingstijd.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#recepten" class="primary-button">Bekijk recepten →</a>
+        <a href="tijden.html" class="secondary-button">Baktijden bekijken</a>
+      </div>
+
+      <div class="hero-trust">
+        <span>✓ Eenvoudige recepten</span>
+        <span>✓ Duidelijke baktijden</span>
+        <span>✓ Voor één persoon</span>
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=85"
+        alt="Heerlijke maaltijd met kip en groenten"
+        fetchpriority="high"
+      >
+      <div class="image-label">
+        <span>⭐</span>
+        <div>
+          <strong>Vandaag koken?</strong>
+          <small>Ontdek iets lekkers!</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADVERTISEMENT -->
+
+<div class="wrap ad-container">
+  <ins class="adsbygoogle"
+    style="display:block"
+    data-ad-client="ca-pub-1694645276932266"
+    data-ad-slot="4564001198"
+    data-ad-format="auto"
+    data-full-width-responsive="true"></ins>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
 </div>
 
-<main class="wrap">
+<!-- CATEGORIES -->
 
-<div class="hero">
-<div>
-<h1>Airfryer-recepten voor één persoon</h1>
-<p>Geen restjes voor drie dagen. Gerechten die je alleen maakt, met temperatuur en tijd meteen bovenaan.</p>
-<a class="btn" href="tijden.html">Alle tijden en temperaturen</a>
-</div>
+<section class="wrap category-section">
 
-<div class="screen" aria-label="Voorbeeld van instellingen">
-<small>Ingesteld voor</small>
-<b>Verse friet</b>
-<div class="readout">
-<div>180°<i>temperatuur</i></div>
-<div>20 min<i>tijd</i></div>
-</div>
-</div>
-</div>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">ONTDEK IETS LEKKERS</span>
+      <h2>Wat wil je maken?</h2>
+    </div>
+    <p>Kies je favoriete categorie.</p>
+  </div>
 
-<h2 style="margin-top:8px">Recepten</h2>
+  <div class="category-grid">
 
-<div class="tools">
-<input id="q" type="search" placeholder="Zoek een recept, bijvoorbeeld kip" autocomplete="off" aria-label="Zoek een recept">
+    <a href="#recepten" class="category-card" data-category="v">
+      <span>🥩</span>
+      <strong>Vlees en vis</strong>
+    </a>
 
-<div id="cats" role="group" aria-label="Categorie">
-<button data-k="all" aria-pressed="true">Alles</button>
-<button data-k="v" aria-pressed="false">🥩 Vlees en vis</button>
-<button data-k="g" aria-pressed="false">🥦 Groenten</button>
-<button data-k="s" aria-pressed="false">🍟 Snacks</button>
-<button data-k="b" aria-pressed="false">🍞 Brood en ei</button>
-<button data-k="z" aria-pressed="false">🍎 Zoet</button>
-</div>
-</div>
+    <a href="#recepten" class="category-card" data-category="g">
+      <span>🥦</span>
+      <strong>Groenten</strong>
+    </a>
 
-<ul class="list" id="rl">
+    <a href="#recepten" class="category-card" data-category="s">
+      <span>🍟</span>
+      <strong>Snacks</strong>
+    </a>
 
-<li data-c="s" data-t="airfryer friet"><a href="airfryer-friet.html"><span class="e">🍟</span><span class="t">Airfryer friet</span><span class="chips"><span class="m">180°</span><span class="m">18 tot 22 min</span></span></a></li>
+    <a href="#recepten" class="category-card" data-category="b">
+      <span>🍞</span>
+      <strong>Brood en ei</strong>
+    </a>
 
-<li data-c="s" data-t="kroketten en bitterballen"><a href="kroketten.html"><span class="e">🍟</span><span class="t">Kroketten en bitterballen</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+    <a href="#recepten" class="category-card" data-category="z">
+      <span>🍎</span>
+      <strong>Zoet</strong>
+    </a>
 
-<li data-c="v" data-t="kipfilet"><a href="kipfilet.html"><span class="e">🥩</span><span class="t">Kipfilet</span><span class="chips"><span class="m">180°</span><span class="m">15 tot 18 min</span></span></a></li>
+  </div>
 
-<li data-c="v" data-t="zalm"><a href="zalm.html"><span class="e">🥩</span><span class="t">Zalm</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+</section>
 
-<li data-c="b" data-t="gekookt ei"><a href="gekookt-ei.html"><span class="e">🍞</span><span class="t">Gekookt ei</span><span class="chips"><span class="m">150°</span><span class="m">12 min</span></span></a></li>
+<!-- RECIPES -->
 
-<li data-c="b" data-t="tosti"><a href="tosti.html"><span class="e">🍞</span><span class="t">Tosti</span><span class="chips"><span class="m">180°</span><span class="m">4 tot 5 min</span></span></a></li>
+<section class="wrap recipe-section" id="recepten">
 
-<li data-c="g" data-t="zoete aardappelfriet"><a href="zoete-aardappelfriet.html"><span class="e">🥦</span><span class="t">Zoete aardappelfriet</span><span class="chips"><span class="m">190°</span><span class="m">15 tot 18 min</span></span></a></li>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">LEKKER EN GEMAKKELIJK</span>
+      <h2>Ontdek onze recepten</h2>
+    </div>
+    <span class="recipe-count">27 recepten</span>
+  </div>
 
-<li data-c="g" data-t="broccoli"><a href="broccoli.html"><span class="e">🥦</span><span class="t">Broccoli</span><span class="chips"><span class="m">190°</span><span class="m">6 tot 8 min</span></span></a></li>
+  <div class="tools">
+    <input
+      id="q"
+      type="search"
+      placeholder="🔎 Zoek bijvoorbeeld kip, friet of zalm..."
+      autocomplete="off"
+      aria-label="Zoek een recept"
+    >
 
-<li data-c="v" data-t="kipvleugels"><a href="kipvleugels.html"><span class="e">🥩</span><span class="t">Kipvleugels</span><span class="chips"><span class="m">200°</span><span class="m">20 tot 25 min</span></span></a></li>
+    <div id="cats" aria-label="Filter op categorie">
+      <button data-k="all" aria-pressed="true">Alles</button>
+      <button data-k="v" aria-pressed="false">🥩 Vlees en vis</button>
+      <button data-k="g" aria-pressed="false">🥦 Groenten</button>
+      <button data-k="s" aria-pressed="false">🍟 Snacks</button>
+      <button data-k="b" aria-pressed="false">🍞 Brood en ei</button>
+      <button data-k="z" aria-pressed="false">🍎 Zoet</button>
+    </div>
+  </div>
 
-<li data-c="g" data-t="spruitjes"><a href="spruitjes.html"><span class="e">🥦</span><span class="t">Spruitjes</span><span class="chips"><span class="m">180°</span><span class="m">12 tot 15 min</span></span></a></li>
+  <p id="result-count" class="result-count" aria-live="polite">27 recepten gevonden</p>
 
-<li data-c="s" data-t="frikandel of curryworst"><a href="frikandel.html"><span class="e">🍟</span><span class="t">Frikandel of curryworst</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+  <div class="list" id="rl">
 
-<li data-c="g" data-t="aardappelpartjes"><a href="aardappelpartjes.html"><span class="e">🥦</span><span class="t">Aardappelpartjes</span><span class="chips"><span class="m">200°</span><span class="m">20 tot 25 min</span></span></a></li>
+    <a class="recipe-card" data-c="s" data-t="airfryer friet" href="airfryer-friet.html">
+      <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Verse friet">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Airfryer friet</h3>
+        <p>Krokante frietjes uit de airfryer.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 18–22 min</span></div>
+      </div>
+    </a>
 
-<li data-c="s" data-t="restjes friet opwarmen"><a href="frietjes-opwarmen.html"><span class="e">🍟</span><span class="t">Restjes friet opwarmen</span><span class="chips"><span class="m">180°</span><span class="m">3 tot 4 min</span></span></a></li>
+    <a class="recipe-card" data-c="s" data-t="kroketten en bitterballen" href="kroketten.html">
+      <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80" alt="Krokante aardappelsnack">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Kroketten en bitterballen</h3>
+        <p>Een lekkere snack voor tussendoor.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
 
-<li data-c="v" data-t="kipnuggets"><a href="nuggets.html"><span class="e">🥩</span><span class="t">Kipnuggets</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+    <a class="recipe-card" data-c="v" data-t="kipfilet" href="kipfilet.html">
+      <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80" alt="Gebakken kipfilet">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Kipfilet</h3>
+        <p>Sappige kipfilet met een krokant korstje.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 15–18 min</span></div>
+      </div>
+    </a>
 
-<li data-c="v" data-t="vissticks"><a href="vissticks.html"><span class="e">🥩</span><span class="t">Vissticks</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+    <a class="recipe-card" data-c="v" data-t="zalm" href="zalm.html">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" alt="Zalm met groenten">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Zalm</h3>
+        <p>Een eenvoudig visgerecht.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
 
-<li data-c="v" data-t="hamburger"><a href="hamburger.html"><span class="e">🥩</span><span class="t">Hamburger</span><span class="chips"><span class="m">180°</span><span class="m">10 tot 12 min</span></span></a></li>
+    <a class="recipe-card" data-c="b" data-t="gekookt ei" href="gekookt-ei.html">
+      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" alt="Ei op toast">
+      <div class="card-content">
+        <span class="card-category">BROOD EN EI</span>
+        <h3>Gekookt ei</h3>
+        <p>Een makkelijk eitje uit de airfryer.</p>
+        <div class="chips"><span>🌡 150°C</span><span>◷ 12 min</span></div>
+      </div>
+    </a>
 
-<li data-c="v" data-t="gehaktballetjes"><a href="gehaktballen.html"><span class="e">🥩</span><span class="t">Gehaktballetjes</span><span class="chips"><span class="m">180°</span><span class="m">12 tot 15 min</span></span></a></li>
+    <a class="recipe-card" data-c="b" data-t="tosti" href="tosti.html">
+      <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Tosti met kaas">
+      <div class="card-content">
+        <span class="card-category">BROOD EN EI</span>
+        <h3>Tosti</h3>
+        <p>Krokant brood met gesmolten kaas.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 4–5 min</span></div>
+      </div>
+    </a>
 
-<li data-c="v" data-t="spek of bacon"><a href="bacon.html"><span class="e">🥩</span><span class="t">Spek of bacon</span><span class="chips"><span class="m">180°</span><span class="m">6 tot 8 min</span></span></a></li>
+    <a class="recipe-card" data-c="g" data-t="zoete aardappelfriet" href="zoete-aardappelfriet.html">
+      <img src="https://images.unsplash.com/photo-1598679253544-2c97992403ea?auto=format&fit=crop&w=600&q=80" alt="Zoete aardappelfriet">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Zoete aardappelfriet</h3>
+        <p>Een lekker alternatief voor gewone friet.</p>
+        <div class="chips"><span>🌡 190°C</span><span>◷ 15–18 min</span></div>
+      </div>
+    </a>
 
-<li data-c="s" data-t="diepvriespizza"><a href="pizza.html"><span class="e">🍟</span><span class="t">Diepvriespizza</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+    <a class="recipe-card" data-c="g" data-t="broccoli" href="broccoli.html">
+      <img src="https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=600&q=80" alt="Verse broccoli">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Broccoli</h3>
+        <p>Groene groenten eenvoudig bereiden.</p>
+        <div class="chips"><span>🌡 190°C</span><span>◷ 6–8 min</span></div>
+      </div>
+    </a>
 
-<li data-c="b" data-t="afbakbroodjes"><a href="afbakbroodjes.html"><span class="e">🍞</span><span class="t">Afbakbroodjes</span><span class="chips"><span class="m">180°</span><span class="m">5 tot 8 min</span></span></a></li>
+    <a class="recipe-card" data-c="v" data-t="kipvleugels" href="kipvleugels.html">
+      <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80" alt="Kipvleugels">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Kipvleugels</h3>
+        <p>Heerlijk gekruide kipvleugels.</p>
+        <div class="chips"><span>🌡 200°C</span><span>◷ 20–25 min</span></div>
+      </div>
+    </a>
 
-<li data-c="v" data-t="kipdrumsticks"><a href="kipdrumsticks.html"><span class="e">🥩</span><span class="t">Kipdrumsticks</span><span class="chips"><span class="m">190°</span><span class="m">20 tot 25 min</span></span></a></li>
+    <a class="recipe-card" data-c="g" data-t="spruitjes" href="spruitjes.html">
+      <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80" alt="Groenten">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Spruitjes</h3>
+        <p>Een eenvoudige groentebereiding.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 12–15 min</span></div>
+      </div>
+    </a>
 
-<li data-c="g" data-t="worteltjes"><a href="wortel.html"><span class="e">🥦</span><span class="t">Worteltjes</span><span class="chips"><span class="m">180°</span><span class="m">12 tot 15 min</span></span></a></li>
+    <a class="recipe-card" data-c="s" data-t="frikandel curryworst" href="frikandel.html">
+      <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=600&q=80" alt="Snack">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Frikandel of curryworst</h3>
+        <p>Een bekende Belgische snack.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
 
-<li data-c="g" data-t="courgette"><a href="courgette.html"><span class="e">🥦</span><span class="t">Courgette</span><span class="chips"><span class="m">180°</span><span class="m">10 tot 12 min</span></span></a></li>
+    <a class="recipe-card" data-c="g" data-t="aardappelpartjes" href="aardappelpartjes.html">
+      <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80" alt="Aardappelpartjes">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Aardappelpartjes</h3>
+        <p>Krokante aardappeltjes met kruiden.</p>
+        <div class="chips"><span>🌡 200°C</span><span>◷ 20–25 min</span></div>
+      </div>
+    </a>
 
-<li data-c="g" data-t="champignons"><a href="champignons.html"><span class="e">🥦</span><span class="t">Champignons</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+    <a class="recipe-card" data-c="s" data-t="restjes friet opwarmen" href="frietjes-opwarmen.html">
+      <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Friet">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Restjes friet opwarmen</h3>
+        <p>Maak overgebleven frietjes weer krokant.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 3–4 min</span></div>
+      </div>
+    </a>
 
-<li data-c="s" data-t="loempia’s"><a href="loempia.html"><span class="e">🍟</span><span class="t">Loempia’s</span><span class="chips"><span class="m">180°</span><span class="m">8 tot 10 min</span></span></a></li>
+    <a class="recipe-card" data-c="v" data-t="kipnuggets" href="nuggets.html">
+      <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80" alt="Kipnuggets">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Kipnuggets</h3>
+        <p>Een snelle en krokante snack.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
 
-<li data-c="s" data-t="rösti of hash browns"><a href="rosti.html"><span class="e">🍟</span><span class="t">Rösti of hash browns</span><span class="chips"><span class="m">180°</span><span class="m">10 tot 12 min</span></span></a></li>
+    <a class="recipe-card" data-c="v" data-t="vissticks" href="vissticks.html">
+      <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" alt="Visgerecht">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Vissticks</h3>
+        <p>Krokante vissticks zonder veel moeite.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
 
-<li data-c="z" data-t="gebakken appel"><a href="gebakken-appel.html"><span class="e">🍎</span><span class="t">Gebakken appel</span><span class="chips"><span class="m">180°</span><span class="m">10 tot 12 min</span></span></a></li>
+    <a class="recipe-card" data-c="v" data-t="hamburger" href="hamburger.html">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Hamburger">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Hamburger</h3>
+        <p>Een heerlijke hamburger thuis bereiden.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 10–12 min</span></div>
+      </div>
+    </a>
 
-</ul>
+    <a class="recipe-card" data-c="v" data-t="gehaktballetjes" href="gehaktballen.html">
+      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=600&q=80" alt="Gehaktballetjes">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Gehaktballetjes</h3>
+        <p>Kleine gehaktballetjes met kruiden.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 12–15 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="v" data-t="spek bacon" href="bacon.html">
+      <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80" alt="Ontbijt">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Spek of bacon</h3>
+        <p>Krokant gebakken spek.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 6–8 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="s" data-t="diepvriespizza" href="pizza.html">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Pizza">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Diepvriespizza</h3>
+        <p>Pizza eenvoudig bereiden.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="b" data-t="afbakbroodjes" href="afbakbroodjes.html">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Vers brood">
+      <div class="card-content">
+        <span class="card-category">BROOD EN EI</span>
+        <h3>Afbakbroodjes</h3>
+        <p>Warme broodjes voor elk moment.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 5–8 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="v" data-t="kipdrumsticks" href="kipdrumsticks.html">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80" alt="Kipgerecht">
+      <div class="card-content">
+        <span class="card-category">VLEES EN VIS</span>
+        <h3>Kipdrumsticks</h3>
+        <p>Smaakvolle kipdrumsticks.</p>
+        <div class="chips"><span>🌡 190°C</span><span>◷ 20–25 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="g" data-t="worteltjes" href="wortel.html">
+      <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=600&q=80" alt="Worteltjes">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Worteltjes</h3>
+        <p>Zoete worteltjes uit de airfryer.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 12–15 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="g" data-t="courgette" href="courgette.html">
+      <img src="https://images.unsplash.com/photo-1568584711271-6c929fb49b60?auto=format&fit=crop&w=600&q=80" alt="Courgette">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Courgette</h3>
+        <p>Lichte groente met een lekkere bite.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 10–12 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="g" data-t="champignons" href="champignons.html">
+      <img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=600&q=80" alt="Champignons">
+      <div class="card-content">
+        <span class="card-category">GROENTEN</span>
+        <h3>Champignons</h3>
+        <p>Champignons met een goudbruin randje.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="s" data-t="loempias" href="loempia.html">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Krokante snack">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Loempia’s</h3>
+        <p>Krokante loempia’s uit de airfryer.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 8–10 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="s" data-t="rosti hash browns" href="rosti.html">
+      <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80" alt="Aardappelsnack">
+      <div class="card-content">
+        <span class="card-category">SNACKS</span>
+        <h3>Rösti of hash browns</h3>
+        <p>Een krokante aardappelsnack.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 10–12 min</span></div>
+      </div>
+    </a>
+
+    <a class="recipe-card" data-c="z" data-t="gebakken appel" href="gebakken-appel.html">
+      <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=600&q=80" alt="Appels">
+      <div class="card-content">
+        <span class="card-category">ZOET</span>
+        <h3>Gebakken appel</h3>
+        <p>Een eenvoudig warm dessert.</p>
+        <div class="chips"><span>🌡 180°C</span><span>◷ 10–12 min</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <p id="no-results" hidden>Geen recepten gevonden. Probeer een andere zoekterm.</p>
+
+</section>
+
+<!-- EXTRA CTA -->
+
+<section class="bottom-cta">
+  <div class="wrap bottom-cta-inner">
+    <div>
+      <span class="eyebrow">HANDIGE HULP</span>
+      <h2>Weet je niet hoelang iets moet bakken?</h2>
+      <p>Bekijk onze handige lijst met airfryer baktijden en temperaturen.</p>
+    </div>
+    <a href="tijden.html" class="primary-button">Bekijk alle baktijden →</a>
+  </div>
+</section>
+
 </main>
 
 <footer>
-<div class="wrap">
-Snelle Airfryer. Een recept per keer.
-<a href="privacy.html">Privacy</a>
-</div>
+  <div class="wrap footer-content">
+    <div>
+      <a class="logo" href="index.html">
+        <span class="logo-icon">SA</span>
+        Snelle Airfryer
+      </a>
+      <p>Een recept per keer. Simpel en lekker.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="tijden.html">Baktijden</a>
+      <a href="over.html">Over ons</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+
+  <div class="wrap copyright">
+    © <span id="year"></span> Snelle Airfryer. Alle rechten voorbehouden.
+  </div>
 </footer>
 
 <script>
-(function(){
-var cur="all",
-q=document.getElementById("q"),
-li=document.querySelectorAll("#rl li");
+(function() {
+  var current = "all";
+  var search = document.getElementById("q");
+  var cards = Array.from(document.querySelectorAll(".recipe-card"));
+  var buttons = document.querySelectorAll("#cats button");
+  var count = document.getElementById("result-count");
+  var noResults = document.getElementById("no-results");
 
-function f(){
-var t=q.value.toLowerCase();
-li.forEach(function(x){
-x.hidden=!((cur==="all"||x.dataset.c===cur)&&x.dataset.t.indexOf(t)>-1);
-});
-}
+  function filterRecipes() {
+    var term = search.value.toLowerCase().trim();
+    var visible = 0;
 
-document.getElementById("cats").addEventListener("click",function(e){
-var b=e.target.closest("button");
-if(!b)return;
-cur=b.dataset.k;
-this.querySelectorAll("button").forEach(function(x){
-x.setAttribute("aria-pressed",x===b?"true":"false");
-});
-f();
-});
+    cards.forEach(function(card) {
+      var categoryMatch = current === "all" || card.dataset.c === current;
+      var searchMatch = card.dataset.t.toLowerCase().includes(term);
+      var show = categoryMatch && searchMatch;
 
-q.addEventListener("input",f);
+      card.hidden = !show;
+
+      if (show) visible++;
+    });
+
+    count.textContent = visible + (visible === 1 ? " recept gevonden" : " recepten gevonden");
+    noResults.hidden = visible !== 0;
+  }
+
+  buttons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      current = button.dataset.k;
+
+      buttons.forEach(function(item) {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+
+      filterRecipes();
+    });
+  });
+
+  document.querySelectorAll(".category-card").forEach(function(card) {
+    card.addEventListener("click", function() {
+      current = card.dataset.category;
+
+      buttons.forEach(function(button) {
+        button.setAttribute("aria-pressed",
+          button.dataset.k === current ? "true" : "false");
+      });
+
+      filterRecipes();
+    });
+  });
+
+  search.addEventListener("input", filterRecipes);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  filterRecipes();
 })();
 </script>
 
 </body>
 </html>
-```
