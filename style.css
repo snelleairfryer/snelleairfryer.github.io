@@ -1,522 +1,54 @@
 
-:root {
-  --bg: #fffaf1;
-  --ink: #252b29;
-  --muted: #727871;
-  --panel: #252b29;
-  --panel-ink: #fffaf1;
-  --accent: #e85d35;
-  --fry: #ffbd45;
-  --line: #eee5d7;
-  --row: #ffffff;
-  color-scheme: light;
-  box-sizing: border-box;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #171b19;
-    --ink: #f5f2e9;
-    --muted: #a7afa8;
-    --panel: #252c28;
-    --panel-ink: #fffaf1;
-    --accent: #ff805b;
-    --fry: #ffc65c;
-    --line: #343d37;
-    --row: #222925;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #171b19;
-  --ink: #f5f2e9;
-  --muted: #a7afa8;
-  --panel: #252c28;
-  --panel-ink: #fffaf1;
-  --accent: #ff805b;
-  --fry: #ffc65c;
-  --line: #343d37;
-  --row: #222925;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 20px;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 19px;
-  line-height: 1.65;
-}
-
-a {
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.wrap {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* HEADER */
-
-header {
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-header .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding-top: 17px;
-  padding-bottom: 17px;
-}
-
-.logo {
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 23px;
-  font-weight: 800;
-  text-decoration: none;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  display: inline-block;
-  background: var(--fry);
-  color: #252b29;
-  padding: 1px 9px;
-  border-radius: 8px;
-  margin-right: 7px;
-}
-
-nav {
-  display: flex;
-  gap: 26px;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--muted);
-}
-
-nav a:hover,
-nav a[aria-current="page"] {
-  color: var(--accent);
-}
-
-/* TITLES */
-
-h1, h2, h3 {
-  font-family: "Bricolage Grotesque", sans-serif;
-  line-height: 1.12;
-  letter-spacing: -1.5px;
-  margin: 0;
-}
-
-h1 {
-  font-size: clamp(38px, 6vw, 66px);
-  font-weight: 800;
-  max-width: 13ch;
-}
-
-h2 {
-  font-size: 32px;
-  margin: 42px 0 18px;
-}
-
-h3 {
-  font-size: 22px;
-}
-
-/* HERO */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 45px;
-  align-items: center;
-  padding: 75px 0 65px;
-}
-
-.hero p {
-  max-width: 43ch;
-  color: var(--muted);
-  font-size: 21px;
-  line-height: 1.6;
-  margin: 20px 0 0;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 26px;
-  background: var(--fry);
-  color: #252b29;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-weight: 800;
-  font-size: 16px;
-  padding: 15px 25px;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: transform .2s, filter .2s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(.96);
-}
-
-/* AIRFRYER DISPLAY */
-
-.screen {
-  background: var(--panel);
-  color: var(--panel-ink);
-  border-radius: 25px;
-  padding: 34px;
-  font-family: "Bricolage Grotesque", sans-serif;
-  border: 1px solid var(--line);
-  box-shadow: 0 15px 40px rgba(0,0,0,.09);
-  position: relative;
-}
-
-.screen small {
-  display: block;
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.screen b {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 25px;
-}
-
-.readout {
-  display: flex;
-  gap: 30px;
-  font-size: clamp(34px, 5vw, 48px);
-  font-weight: 800;
-  line-height: 1;
-  color: var(--fry);
-}
-
-.readout i {
-  display: block;
-  font-style: normal;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--panel-ink);
-  margin-top: 10px;
-}
-
-/* SEARCH */
-
-.tools {
-  margin: 15px 0 28px;
-}
-
-#q {
-  width: 100%;
-  padding: 17px 22px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: var(--row);
-  color: var(--ink);
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 17px;
-  transition: border-color .2s, box-shadow .2s;
-}
-
-#q:focus {
-  outline: none;
-  border-color: var(--fry);
-  box-shadow: 0 0 0 4px rgba(255,189,69,.15);
-}
-
-/* CATEGORY BUTTONS */
-
-#cats {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 17px;
-}
-
-#cats button {
-  padding: 10px 17px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--row);
-  color: var(--ink);
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .2s;
-}
-
-#cats button:hover {
-  border-color: var(--fry);
-  transform: translateY(-2px);
-}
-
-#cats button[aria-pressed="true"] {
-  background: var(--panel);
-  color: var(--panel-ink);
-  border-color: var(--panel);
-}
-
-/* RECIPE CARDS */
+/* FIX: AFBEELDINGEN EN RECEPTENKAARTEN */
 
 .list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 0;
+  gap: 20px;
+  align-items: stretch;
 }
 
-.list li {
-  border: 0;
-  min-width: 0;
-}
-
-.list a {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 13px;
-  min-height: 155px;
-  height: 100%;
-  padding: 22px;
-  background: var(--row);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  text-decoration: none;
-  font-family: "Bricolage Grotesque", sans-serif;
-  transition: transform .2s, border-color .2s, box-shadow .2s;
-}
-
-.list a:hover {
-  transform: translateY(-4px);
-  border-color: var(--fry);
-  box-shadow: 0 12px 25px rgba(0,0,0,.06);
-}
-
-.list .e {
-  font-size: 34px;
-  line-height: 1.2;
-}
-
-.list .t {
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: auto;
-}
-
-.list .m {
-  display: inline-block;
-  background: var(--bg);
-  color: var(--muted);
-  border-radius: 7px;
-  padding: 5px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.list li[hidden] {
-  display: none;
-}
-
-/* RECIPE PAGES */
-
-article {
-  padding: 50px 0 25px;
-}
-
-article p,
-article li {
-  max-width: 65ch;
-}
-
-.lead {
-  font-size: 22px;
-  color: var(--muted);
-}
-
-table {
-  border-collapse: collapse;
+.recipe-card {
+  display: block;
   width: 100%;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 16px;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  border-radius: 16px;
 }
 
-th, td {
-  text-align: left;
-  padding: 13px;
-  border-bottom: 1px solid var(--line);
+.recipe-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  max-height: 170px;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
 }
 
-th {
-  background: var(--row);
+.recipe-card:hover img {
+  transform: none;
 }
 
-.scroll {
-  overflow-x: auto;
+.card-content {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
-
-.note {
-  border-left: 5px solid var(--fry);
-  background: var(--row);
-  padding: 16px 20px;
-  margin: 26px 0;
-  border-radius: 0 12px 12px 0;
-  font-size: 17px;
-}
-
-td a {
-  font-weight: 700;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--line);
-  margin-top: 75px;
-  padding: 30px 0;
-  color: var(--muted);
-  font-size: 15px;
-  font-family: "Bricolage Grotesque", sans-serif;
-}
-
-footer .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-footer a {
-  text-decoration: none;
-}
-
-footer a:hover {
-  color: var(--accent);
-}
-
-/* MOBILE */
 
 @media (max-width: 800px) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .hero {
-    gap: 28px;
-  }
 }
 
-@media (max-width: 600px) {
-  body {
-    font-size: 18px;
-  }
-
-  .wrap {
-    padding-left: 17px;
-    padding-right: 17px;
-  }
-
-  header .wrap {
-    flex-direction: column;
-    gap: 13px;
-  }
-
-  nav {
-    width: 100%;
-    justify-content: center;
-    gap: 30px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 45px 0 35px;
-    gap: 28px;
-  }
-
-  h1 {
-    font-size: 43px;
-  }
-
-  .hero p {
-    font-size: 19px;
-  }
-
-  .screen {
-    padding: 25px;
-  }
-
+@media (max-width: 550px) {
   .list {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
-  .list a {
-    min-height: 140px;
-  }
-
-  h2 {
-    font-size: 28px;
-  }
-
-  #cats {
-    gap: 7px;
-  }
-
-  #cats button {
-    font-size: 13px;
-    padding: 9px 12px;
-  }
-
-  footer .wrap {
-    flex-direction: column;
-    align-items: flex-start;
+  .recipe-card img {
+    height: 190px;
+    max-height: 190px;
   }
 }
